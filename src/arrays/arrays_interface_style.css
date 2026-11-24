@@ -1,0 +1,75 @@
+
+.box{
+    border: 1px solid rgba(255,255,255,0.7);
+    height: 50px;
+    width: 50px;
+    background: linear-gradient(
+        to bottom right,
+        rgba(255,255,255,0.09),
+        transparent
+
+    );
+
+    color: white;
+    text-align: center;
+}
+
+
+ .arrays input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+ .arrays [type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+
+.array-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.box {
+    width: 60px;
+    height: 60px;
+    border: 2px solid white;
+    border-radius: 8px;
+    background-color: #1e1e2e;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease;
+}
+
+/* Currently checking */
+.checking {
+    background-color: orange;
+    transform: scale(1.1);
+}
+
+/* Element found */
+.found {
+    background-color: green;
+    transform: scale(1.15);
+}
+
+/* Optional: not found */
+.not-found {
+    background-color: crimson;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}

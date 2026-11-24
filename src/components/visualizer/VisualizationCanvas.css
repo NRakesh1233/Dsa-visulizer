@@ -1,0 +1,479 @@
+/* Visualization Canvas Styling */
+.vis-canvas-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Canvas Header with Live Counters */
+.vis-canvas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(14, 18, 30, 0.95);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.canvas-algo-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.algo-badge-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.canvas-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.canvas-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.canvas-stat-pill strong {
+  color: var(--text-primary);
+}
+
+.canvas-stat-pill.pill-active {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.35);
+  color: var(--primary-light);
+}
+
+/* Stage Area */
+.vis-stage-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 380px;
+  background: radial-gradient(circle at 50% 50%, rgba(18, 23, 40, 0.6) 0%, rgba(10, 12, 19, 0.9) 100%);
+}
+
+/* 1. Sorting Array Bars Visualization */
+.bars-visualizer-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  height: 280px;
+  padding-bottom: 24px;
+}
+
+.array-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.array-bar-fill {
+  width: 100%;
+  max-width: 48px;
+  border-radius: 8px 8px 3px 3px;
+  background: var(--primary);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  transition: height 250ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease, transform 200ms ease;
+  box-shadow: 0 4px 12px -2px var(--primary-glow);
+  position: relative;
+}
+
+.array-bar-col.comparing .array-bar-fill {
+  background: var(--accent-amber);
+  box-shadow: 0 0 18px var(--accent-amber-glow);
+  transform: scale(1.05);
+}
+
+.array-bar-col.swapping .array-bar-fill {
+  background: var(--accent-rose);
+  box-shadow: 0 0 20px var(--accent-rose-glow);
+  transform: translateY(-8px) scale(1.08);
+}
+
+.array-bar-col.sorted .array-bar-fill {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 16px var(--accent-emerald-glow);
+}
+
+.array-bar-col.pivot .array-bar-fill {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 16px var(--accent-cyan-glow);
+}
+
+.array-bar-index {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.array-bar-pointer-tag {
+  position: absolute;
+  top: -26px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+
+.tag-pivot { background: rgba(6, 182, 212, 0.2); color: var(--accent-cyan-light); border: 1px solid rgba(6, 182, 212, 0.4); }
+.tag-comparing { background: rgba(245, 158, 11, 0.2); color: var(--accent-amber-light); border: 1px solid rgba(245, 158, 11, 0.4); }
+
+/* 2. Searching Cells Visualization */
+.search-visualizer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.search-target-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+}
+
+.search-target-val {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent-cyan-light);
+}
+
+.search-cells-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-cell-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.search-cell-box {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: all 250ms ease;
+  position: relative;
+}
+
+.search-cell-item.checking .search-cell-box {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: var(--accent-amber);
+  color: var(--accent-amber-light);
+  box-shadow: 0 0 16px var(--accent-amber-glow);
+  transform: scale(1.08);
+}
+
+.search-cell-item.found .search-cell-box {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald-light);
+  box-shadow: 0 0 24px var(--accent-emerald-glow);
+  transform: scale(1.15);
+}
+
+.search-cell-item.eliminated .search-cell-box {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.search-cell-idx {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.search-pointer-markers {
+  position: absolute;
+  top: -24px;
+  display: flex;
+  gap: 4px;
+}
+
+.pointer-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+}
+.badge-left { background: #3b82f6; color: #ffffff; }
+.badge-mid { background: #a855f7; color: #ffffff; }
+.badge-right { background: #ec4899; color: #ffffff; }
+
+/* 3. Stack Visualization */
+.stack-visualizer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  width: 100%;
+}
+
+.stack-tube {
+  width: 160px;
+  height: 280px;
+  border-left: 3px solid var(--primary);
+  border-right: 3px solid var(--primary);
+  border-bottom: 4px solid var(--primary);
+  border-radius: 0 0 8px 8px;
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 6px;
+  gap: 6px;
+  background: rgba(15, 18, 30, 0.5);
+  box-shadow: 0 8px 24px -4px var(--primary-glow);
+}
+
+.stack-item-box {
+  height: 38px;
+  background: var(--gradient-primary);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: all 250ms ease;
+}
+
+.stack-item-box.top {
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 16px var(--accent-cyan-glow);
+}
+
+/* 4. Queue Visualization */
+.queue-visualizer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.queue-conveyor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  background: rgba(12, 16, 28, 0.7);
+  border-top: 2px dashed var(--border-medium);
+  border-bottom: 2px dashed var(--border-medium);
+  border-radius: var(--radius-md);
+  min-height: 80px;
+}
+
+.queue-item-box {
+  width: 52px;
+  height: 52px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* 5. Linked List Visualization */
+.linked-list-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  max-width: 680px;
+}
+
+.ll-node-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ll-node-box {
+  display: flex;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-tertiary);
+  box-shadow: var(--shadow-sm);
+  transition: all 200ms ease;
+}
+
+.ll-node-wrapper.active .ll-node-box {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 16px var(--accent-cyan-glow);
+  transform: translateY(-4px);
+}
+
+.ll-node-val {
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ll-node-ptr {
+  padding: 10px 8px;
+  background: rgba(99, 102, 241, 0.2);
+  color: var(--primary-light);
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--border-subtle);
+}
+
+/* 6. Graph SVG Canvas */
+.graph-svg-container {
+  width: 100%;
+  max-width: 620px;
+  height: 290px;
+}
+
+/* 7. DP Tabulation Matrix */
+.dp-table-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.dp-table-cells {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dp-cell {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-medium);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  transition: all 200ms ease;
+}
+
+.dp-cell.active {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: var(--primary);
+  box-shadow: 0 0 16px var(--primary-glow);
+  transform: scale(1.08);
+}
+
+.dp-cell-idx {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.dp-cell-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Step Explanation Callout */
+.step-explanation-card {
+  padding: 14px 20px;
+  background: rgba(14, 18, 30, 0.95);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.step-info-icon {
+  margin-top: 2px;
+  color: var(--accent-cyan-light);
+  flex-shrink: 0;
+}
+
+.step-explanation-text {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.step-explanation-line {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-cyan-light);
+  font-weight: 600;
+  margin-top: 3px;
+}

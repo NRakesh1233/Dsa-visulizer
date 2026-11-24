@@ -1,0 +1,122 @@
+.menu{
+    width: 100%;
+    position: relative;
+    top: 100px;
+ 
+    color: white;
+
+    font-size: 24px;
+   
+}
+
+.cz{
+      height: 500px;
+    width: 100%;
+}
+.cz_in{
+    backdrop-filter: blur(12px);
+    background: linear-gradient(
+        to bottom right,
+        rgba(255,255,255,0.05),
+        transparent
+    );
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    height: 300px;
+    width: 600px;
+left:300px;
+    transform: rotate(-2deg);
+}
+
+.bsearch{
+    height: 500px;
+    width: 700px;
+    background-size:cover;
+    backdrop-filter: blur(300px);
+   
+    
+    background-image: url('public/binary_search.png');
+    background-repeat: no-repeat;
+ border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    left:200px;
+    top:-30px;
+     transform: rotate(2deg);
+}
+.ball{
+    height: 15px;
+    width: 15px;
+}
+
+.mix_color{
+
+ background: linear-gradient(
+        to bottom right,
+        rgba(255,255,255,0.09),
+        transparent
+    );
+     border: 2px solid rgba(255,255,255,0.2);
+     border-radius: 16px;
+}
+
+.set_flex{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cards{
+    height: 200px;
+    width: 350px;
+    border-radius: 15px;
+       transition: all 0.7s ease;
+}
+.cards:hover{
+ transform: scale(1.1);
+cursor: pointer;
+box-shadow: 0px 0px 10px 1px violet;
+}
+.view{
+   
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-block;
+      transform: translateX(-7px);
+}
+.view:hover{
+    transform: translateX(-17px);
+}
+.keyboard{
+    background-size: cover;
+    width: 100%;
+    overflow: hidden;
+}
+.keyboard_img{
+    filter: blur(3px);
+cursor: pointer;
+transition: all 1s ease;
+}
+.keyboard_img:hover{
+    transform: scale(1.2);
+}
+.card1{
+    cursor: pointer;
+}
+.card1:hover{
+
+    background: linear-gradient(
+        to bottom left,
+        rgba(150,170,273,0.5),
+        transparent
+    );
+
+}
+.account_btn{
+    background: linear-gradient(to bottom right,violet,skyblue);
+    transition: all 0.3s ease;
+    width: 200px;
+    height: 50px;
+}
+.account_btn:hover{
+   transform: scale(1.1);
+   box-shadow: 0px 0px 2px 1px violet;
+}

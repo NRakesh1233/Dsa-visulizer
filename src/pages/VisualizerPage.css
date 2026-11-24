@@ -1,0 +1,122 @@
+/* Visualization Workspace Master Page */
+.visualizer-page {
+  padding: 24px 0 60px;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Workspace Top Bar */
+.workspace-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.workspace-algo-selector-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.algo-select-dropdown {
+  padding: 8px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.algo-select-dropdown:hover {
+  border-color: var(--primary);
+}
+
+.algo-select-dropdown:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 16px -2px var(--primary-glow);
+}
+
+.algo-select-dropdown option {
+  background: #0f121e;
+  color: #ffffff;
+  padding: 6px;
+}
+
+/* Three Section Layout Grid */
+.workspace-three-section-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr 340px;
+  gap: 18px;
+  height: calc(100vh - 250px);
+  min-height: 580px;
+  margin-top: 16px;
+}
+
+.section-col {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Responsive Tabs for Smaller Screens */
+.workspace-mobile-tabs {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  background: var(--bg-tertiary);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.mobile-tab-btn {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mobile-tab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px var(--primary-glow);
+}
+
+@media (max-width: 1200px) {
+  .workspace-three-section-grid {
+    grid-template-columns: 300px 1fr 300px;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .workspace-three-section-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .workspace-mobile-tabs {
+    display: flex;
+  }
+  .section-col {
+    display: none;
+    height: 600px;
+  }
+  .section-col.active-mobile-tab {
+    display: block;
+  }
+}
