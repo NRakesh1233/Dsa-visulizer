@@ -80,6 +80,10 @@
   background: radial-gradient(circle at 50% 50%, rgba(18, 23, 40, 0.6) 0%, rgba(10, 12, 19, 0.9) 100%);
 }
 
+[data-theme="light"] .vis-stage-area {
+  background: radial-gradient(circle at 50% 50%, rgba(241, 245, 249, 0.95) 0%, rgba(226, 232, 240, 0.65) 100%);
+}
+
 /* 1. Sorting Array Bars Visualization */
 .bars-visualizer-container {
   display: flex;
@@ -291,6 +295,10 @@
   box-shadow: 0 8px 24px -4px var(--primary-glow);
 }
 
+[data-theme="light"] .stack-tube {
+  background: rgba(255, 255, 255, 0.85);
+}
+
 .stack-item-box {
   height: 38px;
   background: var(--gradient-primary);
@@ -331,6 +339,10 @@
   min-height: 80px;
 }
 
+[data-theme="light"] .queue-conveyor {
+  background: rgba(255, 255, 255, 0.85);
+}
+
 .queue-item-box {
   width: 52px;
   height: 52px;
@@ -345,19 +357,101 @@
 }
 
 /* 5. Linked List Visualization */
+.ll-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.ll-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ll-incoming-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px dashed rgba(16, 185, 129, 0.45);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  flex-wrap: wrap;
+}
+
+.ll-incoming-tag {
+  color: var(--accent-emerald-light);
+  font-weight: 700;
+}
+
+.ll-head-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.ll-head-arrow {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.ll-addr-chip {
+  color: var(--accent-cyan-light);
+  font-weight: 700;
+}
+
 .linked-list-container {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
   flex-wrap: wrap;
-  max-width: 680px;
+  max-width: 720px;
 }
 
 .ll-node-wrapper {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.ll-node-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ll-node-addr {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-cyan-light);
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  padding: 1px 7px;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.03em;
+}
+
+.ll-node-wrapper.active .ll-node-addr {
+  background: var(--accent-cyan);
+  color: #ffffff;
+  border-color: var(--accent-cyan);
 }
 
 .ll-node-box {
@@ -385,10 +479,12 @@
 }
 
 .ll-node-ptr {
-  padding: 10px 8px;
-  background: rgba(99, 102, 241, 0.2);
+  padding: 10px 9px;
+  background: rgba(99, 102, 241, 0.16);
   color: var(--primary-light);
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
   display: flex;
   align-items: center;
   border-left: 1px solid var(--border-subtle);
@@ -476,4 +572,39 @@
   color: var(--accent-cyan-light);
   font-weight: 600;
   margin-top: 3px;
+}
+
+
+/* ===== Light Mode Overrides ===== */
+[data-theme="light"] .vis-canvas-header {
+  background: rgba(241, 245, 249, 0.98);
+}
+
+[data-theme="light"] .canvas-stat-pill {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .canvas-stat-pill.pill-active {
+  background: rgba(79, 70, 229, 0.1);
+  border-color: rgba(79, 70, 229, 0.25);
+}
+
+[data-theme="light"] .step-explanation-card {
+  background: rgba(241, 245, 249, 0.98);
+}
+
+[data-theme="light"] .ll-node-val {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+[data-theme="light"] .ll-node-ptr {
+  background: rgba(79, 70, 229, 0.08);
+}
+
+[data-theme="light"] .stack-item-box {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .queue-item-box {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
 }

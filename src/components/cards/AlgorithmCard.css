@@ -85,6 +85,10 @@
   margin-bottom: 20px;
 }
 
+[data-theme="light"] .algo-card-metrics {
+  background: var(--bg-tertiary);
+}
+
 .metric-item {
   display: flex;
   flex-direction: column;

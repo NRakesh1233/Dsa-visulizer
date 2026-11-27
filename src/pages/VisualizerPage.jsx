@@ -5,6 +5,7 @@ import { CodeEditor } from '../components/visualizer/CodeEditor';
 import { VisualizationCanvas } from '../components/visualizer/VisualizationCanvas';
 import { ComplexityPanel } from '../components/visualizer/ComplexityPanel';
 import { ControlPanel } from '../components/visualizer/ControlPanel';
+import { AlgorithmDropdown } from '../components/visualizer/AlgorithmDropdown';
 import { Icon } from '../components/common/Icons';
 import './VisualizerPage.css';
 
@@ -100,9 +101,12 @@ export function VisualizerPage() {
 
   const handleRandomData = () => {
     setIsPlaying(false);
-    const count = 7;
-    const randomArr = Array.from({ length: count }, () => Math.floor(Math.random() * 85) + 10);
-    setCustomData(randomArr);
+    const count = algorithm.categoryId === 'data-structures' ? 5 : 7;
+    const uniqueSet = new Set();
+    while (uniqueSet.size < count) {
+      uniqueSet.add(Math.floor(Math.random() * 85) + 10);
+    }
+    setCustomData(Array.from(uniqueSet));
   };
 
   const handleCustomData = (arr) => {
@@ -110,7 +114,10 @@ export function VisualizerPage() {
     setCustomData(arr);
   };
 
-  const canModifyData = algorithm.categoryId === 'sorting' || algorithm.categoryId === 'searching';
+  const canModifyData =
+    algorithm.categoryId === 'sorting' ||
+    algorithm.categoryId === 'searching' ||
+    algorithm.categoryId === 'data-structures';
 
   return (
     <div className="visualizer-page">
@@ -118,41 +125,13 @@ export function VisualizerPage() {
         {/* Top Bar: Selector & Meta */}
         <div className="workspace-top-bar">
           <div className="workspace-algo-selector-wrap">
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>
               Algorithm:
             </span>
-            <select
-              className="algo-select-dropdown"
-              value={algorithm.id}
-              onChange={(e) => handleAlgorithmChange(e.target.value)}
-            >
-              <optgroup label="Sorting">
-                <option value="bubble-sort">Bubble Sort</option>
-                <option value="selection-sort">Selection Sort</option>
-                <option value="insertion-sort">Insertion Sort</option>
-                <option value="merge-sort">Merge Sort</option>
-                <option value="quick-sort">Quick Sort</option>
-                <option value="heap-sort">Heap Sort</option>
-              </optgroup>
-              <optgroup label="Searching">
-                <option value="linear-search">Linear Search</option>
-                <option value="binary-search">Binary Search</option>
-              </optgroup>
-              <optgroup label="Data Structures">
-                <option value="stack">Stack (LIFO)</option>
-                <option value="queue">Queue (FIFO)</option>
-                <option value="linked-list">Singly Linked List</option>
-                <option value="bst">Binary Search Tree (BST)</option>
-              </optgroup>
-              <optgroup label="Graph Algorithms">
-                <option value="bfs">Breadth-First Search (BFS)</option>
-                <option value="dfs">Depth-First Search (DFS)</option>
-                <option value="dijkstra">Dijkstra's Shortest Path</option>
-              </optgroup>
-              <optgroup label="Dynamic Programming">
-                <option value="fibonacci-dp">Fibonacci DP (Tabulation)</option>
-              </optgroup>
-            </select>
+            <AlgorithmDropdown
+              selectedAlgorithm={algorithm}
+              onSelect={handleAlgorithmChange}
+            />
 
             <span className="badge badge-primary">{algorithm.category}</span>
             <span className="badge badge-cyan">{algorithm.difficulty}</span>

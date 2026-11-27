@@ -44,6 +44,14 @@
   border-color: var(--border-medium);
 }
 
+[data-theme="light"] .btn-ctrl {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .btn-ctrl:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.09);
+}
+
 .btn-ctrl:disabled {
   opacity: 0.35;
   cursor: not-allowed;
@@ -278,4 +286,22 @@
     width: auto;
     max-width: calc(100% - 24px);
   }
+}
+
+
+/* ===== Light Mode Overrides ===== */
+[data-theme="light"] .custom-input-modal {
+  box-shadow: 0 20px 48px -8px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .btn-modal-close:hover {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .preset-chip {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .preset-chip:hover {
+  background: rgba(79, 70, 229, 0.1);
 }

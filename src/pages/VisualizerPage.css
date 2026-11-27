@@ -52,6 +52,11 @@
   padding: 6px;
 }
 
+[data-theme="light"] .algo-select-dropdown option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
 /* Three Section Layout Grid */
 .workspace-three-section-grid {
   display: grid;

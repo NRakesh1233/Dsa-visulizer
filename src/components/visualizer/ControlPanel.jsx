@@ -36,12 +36,12 @@ export function ControlPanel({
         .map((x) => parseInt(x.trim(), 10))
         .filter((n) => !isNaN(n));
 
-      if (parsed.length >= 3 && parsed.length <= 15) {
+      if (parsed.length >= 2 && parsed.length <= 15) {
         setInputError('');
         onCustomData(parsed);
         setShowCustomModal(false);
       } else {
-        setInputError('Please enter between 3 and 15 comma-separated integers.');
+        setInputError('Please enter between 2 and 15 comma-separated integers.');
       }
     } catch {
       setInputError('Invalid input format. Example: 25, 10, 48, 5, 80');
@@ -180,7 +180,7 @@ export function ControlPanel({
           </div>
 
           <p className="modal-subtitle">
-            Enter 3 to 15 comma-separated integers (1 to 99).
+            Enter 2 to 15 comma-separated integers (1 to 99).
           </p>
 
           {/* Quick Presets */}

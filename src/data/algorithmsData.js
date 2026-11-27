@@ -328,7 +328,7 @@ export const algorithmsList = [
     ],
     defaultData: [10, 25, 40],
     code: dataStructureCodes.stack,
-    generateSteps: (data) => generateStackSteps(data)
+    generateSteps: (data) => generateStackSteps(data || [10, 25, 40])
   },
   {
     id: 'queue',
@@ -358,7 +358,7 @@ export const algorithmsList = [
     ],
     defaultData: [12, 28, 44],
     code: dataStructureCodes.queue,
-    generateSteps: (data) => generateQueueSteps(data)
+    generateSteps: (data) => generateQueueSteps(data || [12, 28, 44])
   },
   {
     id: 'linked-list',
@@ -389,7 +389,7 @@ export const algorithmsList = [
     ],
     defaultData: [15, 30, 45, 60],
     code: dataStructureCodes.linkedList,
-    generateSteps: (data) => generateLinkedListSteps(data)
+    generateSteps: (data) => generateLinkedListSteps(data || [15, 30, 45, 60])
   },
   {
     id: 'bst',
@@ -420,7 +420,7 @@ export const algorithmsList = [
     ],
     defaultData: [50, 30, 70, 20, 40, 60, 80],
     code: dataStructureCodes.bst,
-    generateSteps: (data) => generateBSTSteps(data, 40)
+    generateSteps: (data) => generateBSTSteps(data || [50, 30, 70, 20, 40, 60, 80], 40)
   },
 
   // --- GRAPH ALGORITHMS ---

@@ -151,32 +151,66 @@ export function VisualizationCanvas({
           <span className="badge badge-cyan">REAR (Enqueue)</span>
         </div>
         <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-          Queue Size: <strong style={{ color: '#fff' }}>{items.length} / 8</strong> • Policy: <strong>FIFO</strong>
+          Queue Size: <strong style={{ color: 'var(--text-primary)' }}>{items.length} / 8</strong> • Policy: <strong>FIFO</strong>
         </div>
       </div>
     );
   };
 
-  // 5. Render Singly Linked List
+  // 5. Render Singly Linked List (with memory addresses & operation badges)
   const renderLinkedList = () => {
     const nodes = state?.nodes || [];
     const activeIdx = state?.activeNodeIndex;
+    const headAddr = state?.headAddr;
+    const operationLabel = state?.operationLabel;
+    const incoming = state?.incoming;
 
     return (
-      <div className="linked-list-container">
-        {nodes.map((val, idx) => (
-          <div key={idx} className={`ll-node-wrapper ${activeIdx === idx ? 'active' : ''}`}>
-            {idx === 0 && (
-              <span className="badge badge-primary" style={{ marginRight: 6 }}>HEAD</span>
-            )}
-            <div className="ll-node-box">
-              <span className="ll-node-val">{val}</span>
-              <span className="ll-node-ptr">next</span>
+      <div className="ll-stage-wrap">
+        <div className="ll-top-meta">
+          {operationLabel && (
+            <span className="badge badge-amber">{operationLabel}</span>
+          )}
+          {headAddr && (
+            <div className="ll-head-banner">
+              <span className="badge badge-primary">HEAD</span>
+              <span className="ll-head-arrow">→</span>
+              <span className="ll-addr-chip">{headAddr}</span>
             </div>
-            <Icon name="arrowRight" size={18} color="var(--primary-light)" />
+          )}
+        </div>
+
+        {incoming && (
+          <div className="ll-incoming-pill">
+            <span className="ll-incoming-tag">Allocating New Node:</span>
+            <span className="ll-addr-chip">[{incoming.addr}]</span>
+            <span>val: <strong>{incoming.val}</strong></span>
+            <span>•</span>
+            <span>.next → <strong>{incoming.nextAddr}</strong></span>
           </div>
-        ))}
-        <span className="badge badge-rose" style={{ marginLeft: 6 }}>NULL</span>
+        )}
+
+        <div className="linked-list-container">
+          {nodes.map((node, idx) => {
+            const val = typeof node === 'object' && node !== null ? node.val : node;
+            const addr = typeof node === 'object' && node !== null ? node.addr : null;
+            const nextAddr = typeof node === 'object' && node !== null ? node.nextAddr : null;
+
+            return (
+              <div key={addr || idx} className={`ll-node-wrapper ${activeIdx === idx ? 'active' : ''}`}>
+                <div className="ll-node-card">
+                  {addr && <div className="ll-node-addr">{addr}</div>}
+                  <div className="ll-node-box">
+                    <span className="ll-node-val">{val}</span>
+                    <span className="ll-node-ptr">{nextAddr || 'next'}</span>
+                  </div>
+                </div>
+                <Icon name="arrowRight" size={18} color="var(--primary-light)" />
+              </div>
+            );
+          })}
+          <span className="badge badge-rose" style={{ marginLeft: 4 }}>NULL</span>
+        </div>
       </div>
     );
   };
@@ -185,28 +219,47 @@ export function VisualizationCanvas({
   const renderBST = () => {
     const activeVal = state?.activeVal;
     const visitedVals = new Set(state?.visitedVals || []);
+    const searchTarget = state?.searchTarget;
 
-    // Fixed coordinates for tree visual
-    const bstNodes = [
-      { val: 50, x: 260, y: 30, left: 30, right: 70 },
-      { val: 30, x: 140, y: 100, left: 20, right: 40 },
-      { val: 70, x: 380, y: 100, left: 60, right: 80 },
-      { val: 20, x: 80, y: 170 },
-      { val: 40, x: 200, y: 170 },
-      { val: 60, x: 320, y: 170 },
-      { val: 80, x: 440, y: 170 }
+    // Dynamic coordinates from step state (with fallback)
+    const bstNodes = state?.treeNodes || [
+      { val: 50, x: 270, y: 32 },
+      { val: 30, x: 145, y: 94 },
+      { val: 70, x: 395, y: 94 },
+      { val: 20, x: 85, y: 156 },
+      { val: 40, x: 205, y: 156 },
+      { val: 60, x: 335, y: 156 },
+      { val: 80, x: 455, y: 156 }
+    ];
+    const bstEdges = state?.treeEdges || [
+      { fromX: 270, fromY: 32, toX: 145, toY: 94 },
+      { fromX: 270, fromY: 32, toX: 395, toY: 94 },
+      { fromX: 145, fromY: 94, toX: 85, toY: 156 },
+      { fromX: 145, fromY: 94, toX: 205, toY: 156 },
+      { fromX: 395, fromY: 94, toX: 335, toY: 156 },
+      { fromX: 395, fromY: 94, toX: 455, toY: 156 }
     ];
 
     return (
-      <div style={{ width: '100%', maxWidth: 540, height: 250, position: 'relative' }}>
-        <svg width="100%" height="100%" viewBox="0 0 520 220">
+      <div style={{ width: '100%', maxWidth: 560, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+        {searchTarget !== undefined && (
+          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>
+            Searching Target: <strong style={{ color: 'var(--accent-cyan-light)' }}>{searchTarget}</strong>
+          </div>
+        )}
+        <svg width="100%" height="240" viewBox="0 0 540 245">
           {/* Tree Links */}
-          <line x1="260" y1="30" x2="140" y2="100" stroke="rgba(255,255,255,0.15)" strokeWidth="2" />
-          <line x1="260" y1="30" x2="380" y2="100" stroke="rgba(255,255,255,0.15)" strokeWidth="2" />
-          <line x1="140" y1="100" x2="80" y2="170" stroke="rgba(255,255,255,0.15)" strokeWidth="2" />
-          <line x1="140" y1="100" x2="200" y2="170" stroke="rgba(255,255,255,0.15)" strokeWidth="2" />
-          <line x1="380" y1="100" x2="320" y2="170" stroke="rgba(255,255,255,0.15)" strokeWidth="2" />
-          <line x1="380" y1="100" x2="440" y2="170" stroke="rgba(255,255,255,0.15)" strokeWidth="2" />
+          {bstEdges.map((edge, idx) => (
+            <line
+              key={idx}
+              x1={edge.fromX}
+              y1={edge.fromY}
+              x2={edge.toX}
+              y2={edge.toY}
+              stroke="var(--border-strong)"
+              strokeWidth="2"
+            />
+          ))}
 
           {/* Tree Nodes */}
           {bstNodes.map((n) => {
@@ -218,7 +271,7 @@ export function VisualizationCanvas({
                 <circle
                   cx={n.x}
                   cy={n.y}
-                  r="20"
+                  r="19"
                   fill={isActive ? 'var(--accent-cyan)' : isVisited ? 'var(--primary)' : 'var(--bg-tertiary)'}
                   stroke={isActive ? '#ffffff' : 'var(--border-medium)'}
                   strokeWidth={isActive ? '3' : '1.5'}
@@ -229,9 +282,9 @@ export function VisualizationCanvas({
                 />
                 <text
                   x={n.x}
-                  y={n.y + 5}
+                  y={n.y + 4}
                   textAnchor="middle"
-                  fill="#ffffff"
+                  fill={isActive || isVisited ? '#ffffff' : 'var(--text-primary)'}
                   fontSize="12"
                   fontWeight="700"
                   fontFamily="var(--font-mono)"
@@ -317,7 +370,7 @@ export function VisualizationCanvas({
                   x={node.x}
                   y={node.y + 5}
                   textAnchor="middle"
-                  fill="#ffffff"
+                  fill={isCurr || isVis ? '#ffffff' : 'var(--text-primary)'}
                   fontSize="13"
                   fontWeight="800"
                   fontFamily="var(--font-mono)"
